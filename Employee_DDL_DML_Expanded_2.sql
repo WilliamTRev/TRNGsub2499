@@ -1,3 +1,44 @@
+/*
+ * Employee_DDL_DML_Expanded_2.sql
+ *
+ * All-inclusive, from-scratch setup script for the 'spring-boot-basics' example app.
+ *
+ * It rebuilds everything the app expects (see application.properties):
+ *   - Database : trng2499
+ *   - User     : joe / password   (gets privileges through 'admin_role')
+ *   - Schema   : examples
+ *   - Tables   : examples.employees, examples.employeePaychecks, examples.employeeLogin
+ *
+ * HOW TO RUN:
+ *   1. Connect as a superuser (e.g. 'postgres').
+ *   2. If the 'trng2499' database does not exist yet, run STEP 0 on its own
+ *      (while connected to the default 'postgres' database), then reconnect
+ *      to 'trng2499'.
+ *   3. While connected to 'trng2499', run the rest of this script (STEP 1 onward).
+ *
+ * WARNING: STEP 2 DROPS the entire 'examples' schema (CASCADE), and any other
+ *          tables/data from earlier SQL lessons in that schema go with it.
+ *
+ * The employee data matches the end state of the earlier SQL lessons
+ * (examples/sql/001 - 012):
+ *   - 'Bill' (1010) was deleted in 002_DML, 'RevWorker_1' (1010) was added in 005_TCL
+ *   - Joseph's salary went NULL -> 100000 (002_DML) -> 110000 (10% raise in 012_PLSQL)
+ *   - 'Rob' (2000) was added through the emp_id sequence + trigger in 012_PLSQL
+ */
+
+
+-- =====================================================================
+-- STEP 0: Create the database (ONLY if it does not exist yet)
+--         CREATE DATABASE cannot run inside a transaction block, so run
+--         this line by itself, then connect to trng2499 for the rest.
+-- =====================================================================
+-- CREATE DATABASE trng2499;
+
+
+-- =====================================================================
+-- STEP 1: User and role (from 004_DCL_employees.sql)
+--         Wrapped in DO blocks so the script can be re-run safely.
+-- =====================================================================
 DO $$
 BEGIN
 	IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'joe') THEN
