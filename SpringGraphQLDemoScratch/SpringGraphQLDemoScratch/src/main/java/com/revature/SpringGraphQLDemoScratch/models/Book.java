@@ -1,6 +1,6 @@
 package com.revature.SpringGraphQLDemoScratch.models;
 
-import jakarta.persistence.*
+import jakarta.persistence.*;
 
 @Entity
 @Table(name="Books")

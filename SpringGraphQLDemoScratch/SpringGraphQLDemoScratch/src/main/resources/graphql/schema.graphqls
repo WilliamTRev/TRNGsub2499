@@ -1,5 +1,11 @@
 
+#Query = READ operations
+type Query {
+    #Returns every book. Maps to BookController.getAllBooks()
+    getAllBooks: [Book]
 
+    bookById(bookId: ID!): Book
+}
 
 # "input" types are used for ARGUMENTS (data coming IN from the client).
 
