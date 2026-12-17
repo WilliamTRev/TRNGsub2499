@@ -1,0 +1,68 @@
+# =====================================================================
+# schema.graphqls - the CONTRACT of our GraphQL API
+# =====================================================================
+# Spring Boot automatically loads every *.graphqls file in
+# src/main/resources/graphql/ when the app starts.
+#
+# In Spring MVC (REST), the "contract" of the API is spread out across many
+# @GetMapping/@PostMapping URLs. In GraphQL, the ENTIRE API is described
+# here, in one strongly-typed schema, and served from ONE endpoint: /graphql
+#
+# Every field in "type Query" and "type Mutation" must be matched by a
+# Java method in a @Controller (@QueryMapping / @MutationMapping) with the
+# SAME NAME. That name matching is how Spring wires the schema to Java code.
+#
+# Type cheat sheet:
+#   String, Int, Float, Boolean, ID -> built-in "scalar" types
+#   [Book]                          -> a list of Book objects
+#   ID!                             -> "!" means non-null (required)
+# =====================================================================
+
+
+# Query = READ operations (like GET requests in REST)
+# The client can ask for any of these "entry points" into our data.
+type Query {
+    # Returns every book. Maps to BookController.getAllBooks()
+    getAllBooks: [Book]
+
+    # Returns one book. "(bookId: ID!)" is an ARGUMENT the client passes in.
+    # The "!" makes it REQUIRED. That matters because the Java parameter is a
+    # primitive int, which can't be null. Without the "!", Spring logs an
+    # "Argument nullness errors" warning on startup.
+    # Maps to BookController.bookById(@Argument int bookId)
+    bookById(bookId: ID!): Book
+}
+
+# Mutation = WRITE operations (like POST/PUT/PATCH/DELETE in REST)
+type Mutation {
+    # Creates a book and returns it, so the client can choose which fields
+    # of the new book it wants back (e.g. just the generated bookId).
+    # Maps to BookController.createBook(@Argument BookInput bookInput)
+    createBook(bookInput: BookInput): Book
+}
+
+# "input" types are used for ARGUMENTS (data coming IN from the client).
+# Think of this like a @RequestBody DTO in Spring MVC.
+# Spring maps it onto the BookInput record in BookController.
+input BookInput {
+    name: String
+    pageCount: Int
+    authorId: Int
+}
+
+# "type" types describe data going OUT to the client.
+# Field names here match the getters on the Java Book class (getName(), etc.)
+type Book {
+    bookId: ID
+    name: String
+    pageCount: Int
+    # A nested object! The client can choose to include it or leave it out.
+    # Resolved by the @SchemaMapping author(Book book) method in BookController.
+    author: Author
+}
+
+type Author {
+    authorId: ID
+    firstName: String
+    lastName: String
+}
