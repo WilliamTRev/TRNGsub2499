@@ -1,0 +1,9 @@
+# "type" types describe data going OUT to the client.
+#
+
+
+type Author {
+    authorId: ID
+    firstName: String
+    lastName: String
+}

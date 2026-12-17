@@ -2,6 +2,17 @@ package com.revature.SpringGraphQLDemoScratch.models;
 
 import jakarta.persistence.*;
 
+/*
+Author - a plan JPA entit, exactly like you'd write for SPRING MVC.
+GraphQL doesn't need any specia annotations on our models!
+
+How it connects to GraphQL: "type Author" in schema.graphqls has fields
+authorId, firstName, lastName. When building a response, Spring GraphQL
+fills each fiels by calling the matching getter (getAuthor(Id),getFirstName()...).
+So the schema field names must line up with the Java property names.
+
+*/
+
 
 @Entity
 @Table(name="authors")
