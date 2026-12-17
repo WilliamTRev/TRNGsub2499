@@ -1,5 +1,28 @@
+
+
+
+# "input" types are used for ARGUMENTS (data coming IN from the client).
+
+input BookInput {
+    name: String
+    pageCount: Int
+    authorId: Int
+}
+
+
 # "type" types describe data going OUT to the client.
-#
+# Field names here match the getters on the Java Book class (getName(), etc.)
+
+
+
+
+type Book {
+    bookId: ID
+    name: String
+    pageCount: Int
+
+    author: Author
+}
 
 
 type Author {
